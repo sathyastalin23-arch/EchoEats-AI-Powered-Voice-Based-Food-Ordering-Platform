@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './CSS/Cart.css'
 import { GlobalStateContext } from '../context/GlobalStateContext'
+import { API_URL } from '../config/api'
 
 const CartPage = () => {
     const { Quantity, setQuantity, isLoggedIn, user, foodData, updateQuantity, fetchFoodData } = useContext(GlobalStateContext)
@@ -61,7 +62,7 @@ const CartPage = () => {
         setLoading(true)
 
         try {
-            const orderResponse = await fetch("http://localhost:3000/create-order/", {
+            const orderResponse = await fetch(`${API_URL}/create-order/`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -113,7 +114,7 @@ const CartPage = () => {
     setLoading(true)
 
     try {
-        const orderResponse = await fetch("http://localhost:3000/create-order/", {
+        const orderResponse = await fetch(`${API_URL}/create-order/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -151,7 +152,7 @@ const CartPage = () => {
             order_id: orderData.razorpayOrderId,
             handler: async (response) => {
                 try {
-                    const verifyResponse = await fetch("http://localhost:3000/verify-payment/", {
+                    const verifyResponse = await fetch(`${API_URL}/verify-payment/`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',

@@ -2,6 +2,7 @@ import React, { useState, useContext } from "react"
 import { useNavigate, useLocation } from "react-router-dom"
 import "./CSS/Login.css"
 import { GlobalStateContext } from '../context/GlobalStateContext'
+import { API_URL } from '../config/api'
 const LoginPage = () => {
   const [isLogin, setIsLogin] = useState(true)
   const [name, setName] = useState("")
@@ -20,7 +21,7 @@ const LoginPage = () => {
 
     try {
       if (isLogin) {
-        const response = await fetch("http://localhost:3000/login/", {
+        const response = await fetch(`${API_URL}/login/`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -37,7 +38,7 @@ const LoginPage = () => {
           setError(data.error)
         }
       } else {
-        const response = await fetch("http://localhost:3000/signup/", {
+        const response = await fetch(`${API_URL}/signup/`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

@@ -42,9 +42,20 @@ def process_voice(request):
             transcript = data.get('transcript', '')
             
             print("User said:", transcript)
+
+            groq_api_key = os.getenv("GROQ_API_KEY")
+            if not groq_api_key:
+                return JsonResponse({
+                    "status": "Configuration error",
+                    "transcript": transcript,
+                    "aiResponse": {
+                        "command": "UNKNOWN",
+                        "response": "The voice assistant is not configured. Please set GROQ_API_KEY on the Django server."
+                    }
+                }, status=503)
             
             openai_client = OpenAI(
-                api_key=os.getenv("GROQ_API_KEY"),
+                api_key=groq_api_key,
                 base_url="https://api.groq.com/openai/v1",
             )
             

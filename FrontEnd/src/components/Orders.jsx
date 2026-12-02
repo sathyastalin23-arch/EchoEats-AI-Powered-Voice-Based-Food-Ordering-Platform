@@ -2,6 +2,7 @@ import React, { useEffect, useState, useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './CSS/Orders.css'
 import { GlobalStateContext } from '../context/GlobalStateContext'
+import { API_URL } from '../config/api'
 const OrdersPage = () => {
     const { isLoggedIn, user } = useContext(GlobalStateContext)
     const [orders, setOrders] = useState([])
@@ -21,7 +22,7 @@ const OrdersPage = () => {
 
     const fetchOrders = async () => {
         try {
-            const response = await fetch(`http://localhost:3000/orders/${user.user_id}/`)
+            const response = await fetch(`${API_URL}/orders/${user.user_id}/`)
             const data = await response.json()
             
             // Ensure data is an array

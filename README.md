@@ -42,7 +42,7 @@ Follow these instructions to set up and run the application on your local machin
 # Navigate to Backend directory
 cd Backend
 
-# Activate virtual environment (Windows)
+# Avctivate virtual environment (Windows)
 venv\Scripts\activate
 
 # Install dependencies (if needed)
